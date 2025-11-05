@@ -1,0 +1,100 @@
+[gd_scene load_steps=13 format=3 uid="uid://bcnd07bjf1grh"]
+
+[ext_resource type="Script" uid="uid://bsm33r1d6vr07" path="res://Scenes/Game/Game.cs" id="1_rdw05"]
+[ext_resource type="PackedScene" uid="uid://buoptplmkqwae" path="res://Scenes/Paddle/Paddle.tscn" id="3_xbxml"]
+[ext_resource type="PackedScene" uid="uid://csy71taqtjqlu" path="res://Scenes/Gem/Gem.tscn" id="4_gvja8"]
+[ext_resource type="Texture2D" uid="uid://vwme21uesn68" path="res://Assets/bgels.png" id="4_y3kpf"]
+[ext_resource type="AudioStream" uid="uid://bo0i822ghodns" path="res://Assets/audio/gameover.wav" id="5_3586x"]
+[ext_resource type="PackedScene" uid="uid://blffti78iyrq8" path="res://Scenes/Mimibou/Mimibou.tscn" id="5_y3kpf"]
+[ext_resource type="AudioStream" uid="uid://df347gxeph5km" path="res://Assets/bgm_action_5.mp3" id="6_1q8bt"]
+[ext_resource type="PackedScene" uid="uid://ckd16g2kmb1id" path="res://Scenes/Mimisophie/Mimisophie.tscn" id="6_3k6gv"]
+[ext_resource type="AudioStream" uid="uid://c4nusdv5cj4by" path="res://Assets/audio/wee.wav" id="9_10ki7"]
+[ext_resource type="Texture2D" uid="uid://i5ky5touxosx" path="res://Assets/heart_48x48_transparent.png" id="10_3586x"]
+[ext_resource type="AudioStream" uid="uid://dmd867071n0ih" path="res://Assets/audio/juhhu.wav" id="11_10ki7"]
+
+[sub_resource type="SystemFont" id="SystemFont_3586x"]
+font_names = PackedStringArray("Monospace")
+
+[node name="Game" type="Node2D" node_paths=PackedStringArray("_spawnTimer", "_scoreLabel", "_livesLabel", "_bgMusic", "_scoreEffect", "_extraLifeEffect", "_gameOverLabel", "_playButton")]
+script = ExtResource("1_rdw05")
+_spawnTimer = NodePath("Timer")
+_mimiBouScene = ExtResource("5_y3kpf")
+_mimiSophieScene = ExtResource("6_3k6gv")
+_extraLifeScene = ExtResource("4_gvja8")
+_scoreLabel = NodePath("ScoreLabel")
+_livesLabel = NodePath("LivesLabel")
+_bgMusic = NodePath("BackgroundMusic")
+_scoreEffect = NodePath("ScoreEffect")
+_extraLifeEffect = NodePath("ExtraLifeEffect")
+_gameOverEffect = ExtResource("5_3586x")
+_gameOverLabel = NodePath("GameOverLabel")
+_playButton = NodePath("PlayButton")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(580.5, 325)
+scale = Vector2(0.7558594, 0.6347656)
+texture = ExtResource("4_y3kpf")
+
+[node name="Paddle" parent="." instance=ExtResource("3_xbxml")]
+position = Vector2(574, 583)
+_speed = 700.0
+metadata/_edit_lock_ = true
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="ScoreLabel" type="Label" parent="."]
+top_level = true
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 134.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.9999998, 0.5771409, 0.98831135, 1)
+theme_override_font_sizes/font_size = 42
+text = "000000"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_1q8bt")
+volume_db = -16.0
+autoplay = true
+
+[node name="ScoreEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_10ki7")
+
+[node name="LivesLabel" type="Label" parent="."]
+top_level = true
+offset_left = 1027.0
+offset_top = 10.0
+offset_right = 1120.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.9999998, 0.5771409, 0.98831135, 1)
+theme_override_font_sizes/font_size = 42
+text = "0"
+horizontal_alignment = 2
+
+[node name="Heart48x48Transparent" type="Sprite2D" parent="."]
+top_level = true
+position = Vector2(1020, 40.000004)
+scale = Vector2(0.5, 0.47916666)
+texture = ExtResource("10_3586x")
+
+[node name="GameOverLabel" type="Label" parent="."]
+visible = false
+offset_left = 226.0
+offset_top = 248.0
+offset_right = 920.0
+offset_bottom = 423.0
+theme_override_fonts/font = SubResource("SystemFont_3586x")
+theme_override_font_sizes/font_size = 128
+text = "Game Over"
+
+[node name="PlayButton" type="Button" parent="."]
+visible = false
+offset_left = 507.0
+offset_top = 399.0
+offset_right = 638.0
+offset_bottom = 462.0
+text = "Play"
+
+[node name="ExtraLifeEffect" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_10ki7")
